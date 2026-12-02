@@ -1,0 +1,39 @@
+## Kaart
+
+Een kaart heeft een kleur (Harten, Ruiten, Klaveren of Schoppen) en een waarde.
+De waardes van de kaarten zijn 2 t/m 14, waarbij:
+- Boer = 11
+- Vrouw = 12
+- Heer = 13
+- Aas = 14
+
+Functie: de kaart netjes op het scherm laten zien (bijvoorbeeld "Aas van Harten").
+
+## Deck
+
+Het deck bevat 52 kaarten (4 kleuren en daarbij ieder 13 waarden). 
+Het deck krijgt drie functies:
+- Alle 52 kaarten aanmaken
+- Een schudfunctie om ervoor te zorgen dat de kaarten in willekeurige volgorde komen
+- De bovenste kaart trekken
+
+## Score
+
+Je moet bij het spel een zo hoog mogelijke score krijgen. 
+De puntenverdeling is als volgt:
+
+- Goede gok +3 punten
+- Kaart is gelijk +1 punt
+- Vanaf twee of meer kaarten op rij gelijk iedere keer +2 punten
+
+Bij een gelijke kaart mag de speler dus wel doorspelen en alleen bij een foute gok stopt het spel.
+
+## Speler
+
+De speler heeft een naam en een score (die begint op 0), plus een functie om de punten erbij te tellen.
+
+Voor een speler is het natuurlijk leuk als hun score wordt opgeslagen. Daarom worden alle scores van een speler netjes opgeslagen in een database van MySQL.
+Hierbij worden de volgende dingen getoond:
+- Spelersnaam
+- Score
+- Gespeeld op
