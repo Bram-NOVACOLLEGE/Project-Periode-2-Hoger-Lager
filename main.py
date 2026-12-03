@@ -4,29 +4,40 @@ from player import Player
 deck = Deck()
 deck.shuffle()
 
-player = Player("Player 1")
+player = Player("Player")
 
 first_card = deck.draw_card()
 print("First card:", first_card)
 
-guess = input("Higher or lower? (h/l)")
+while True:
+    if len(deck.cards) == 0:
+        print("Deck is empty!")
+        break
 
-next_card = deck.draw_card()
-print("Next card:", next_card)
+    guess = input("Higher or lower? (h/l):")
 
-if next_card.value == first_card.value:
-    player.add_points(1)
-    print("Equal card! +1 point")
+    if guess != "h" and guess != "l":
+        print("Invalid input! Choose h or l.")
+        continue
 
-elif guess == "h" and next_card.value > first_card.value:
-    player.add_points(3)
-    print("Correct! +3 points")
+    next_card = deck.draw_card()
+    print("Next card:", next_card)
 
-elif guess == "l" and next_card.value < first_card.value:
-    player.add_points(3)
-    print("Correct! +3 points")
+    if next_card.value == first_card.value:
+        player.add_points(1)
+        print("Equal card! +1 point")
 
-else:
-    print("Wrong!")
+    elif guess == "h" and next_card.value > first_card.value:
+        player.add_points(3)
+        print("Correct! +3 points")
 
-print("Score:", player.score)
+    elif guess == "l" and next_card.value < first_card.value:
+        player.add_points(3)
+        print("Correct! +3 points")
+
+    else:
+        print("Wrong!")
+        break
+
+    print("Score:", player.score)
+    first_card = next_card
