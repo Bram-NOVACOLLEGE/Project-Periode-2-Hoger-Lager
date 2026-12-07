@@ -16,7 +16,7 @@ while True:
             print("You survived the deck :)!")
             break
 
-        guess = input("Higher or lower? (h/higher or l/lower: ")
+        guess = input("Higher or lower? (h/higher or l/lower): ")
 
         if guess != "h" and guess != "l" and guess != "higher" and guess != "lower":
             print("Invalid input! Choose h/higher or l/lower.")
@@ -45,7 +45,13 @@ while True:
         first_card = next_card
 
     print("Final score:", player.score)
-    again = input("Play again? (Yes/No): ")
-    if again != "Yes":
+
+    while True:
+        again = input("Play again? (Yes/No): ")
+        if again == "Yes" or again == "yes" or again == "No" or again == "no":
+            break
+        print("Invalid input! Choose Yes or No.")
+
+    if again == "No" or again == "no":
         print("Thanks for playing!")
         break
