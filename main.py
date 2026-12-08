@@ -1,3 +1,5 @@
+import pymysql
+from datetime import datetime
 from deck import Deck
 from player import Player
 
@@ -45,6 +47,19 @@ while True:
         first_card = next_card
 
     print("Final score:", player.score)
+
+    connection = pymysql.connect(
+        host="", user="", password="", database=""
+    )
+
+    with connection:
+        with connection.cursor() as cursor:
+            query = (
+                "INSERT INTO resultaten (spelernaam, score, gespeeld_op) "
+                "VALUES (%s, %s, %s)"
+            )
+            cursor.execute(query, (player.name, player.score, datetime.now()))
+        connection.commit()
 
     while True:
         again = input("Play again? (Yes/No): ").strip().lower()
