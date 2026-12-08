@@ -61,6 +61,16 @@ while True:
             cursor.execute(query, (player.name, player.score, datetime.now()))
         connection.commit()
 
+        print("\n--- Top 5 Highscores ---")
+        with connection.cursor() as cursor:
+            query = (
+                "SELECT spelernaam, score FROM resultaten "
+                "ORDER BY score DESC LIMIT 5"
+            )
+            cursor.execute(query)
+            for spelernaam, score in cursor.fetchall():
+                print(f"{spelernaam}: {score}")
+
     while True:
         again = input("Play again? (Yes/No): ").strip().lower()
         if again == "yes":
