@@ -9,7 +9,7 @@ class Deck:
         self.create_deck()
 
     def create_deck(self):
-        colors = ["Hearts", "Diamonds", "Clubs", "Spades"]
+        colors = ["Hearts ♡", "Diamonds ♢", "Clubs ♧", "Spades ♤"]
         values = range(2, 15)
         for color in colors:
             for value in values:

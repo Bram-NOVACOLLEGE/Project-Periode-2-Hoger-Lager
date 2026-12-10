@@ -49,7 +49,7 @@ while True:
     print("Final score:", player.score)
 
     connection = pymysql.connect(
-        host="", user="", password="", database=""
+        host="127.0.0.1", user="root", password="", database="hogerlager"
     )
 
     with connection:
