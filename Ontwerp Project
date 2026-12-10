@@ -24,7 +24,6 @@ De puntenverdeling is als volgt:
 
 - Goede gok +3 punten
 - Kaart is gelijk +1 punt
-- Vanaf twee of meer kaarten op rij gelijk iedere keer +2 punten
 
 Bij een gelijke kaart mag de speler dus wel doorspelen en alleen bij een foute gok stopt het spel.
 
@@ -37,3 +36,8 @@ Hierbij worden de volgende dingen getoond:
 - Spelersnaam
 - Score
 - Gespeeld op
+
+## Extra functies
+
+- Kleuren in de terminal 
+- Symbolen in de terminal 
