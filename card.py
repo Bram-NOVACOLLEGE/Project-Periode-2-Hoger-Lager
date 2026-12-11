@@ -4,7 +4,16 @@ class Card:
         self.color = color
 
     def __str__(self):
-        return f"{self.name(self.value)} of {self.color}"
+        RED = "\033[91m"
+        WHITE = "\033[97m"
+        RESET = "\033[0m"
+
+        if "Hearts" in self.color or "Diamonds" in self.color:
+            text_color = RED
+        else:
+            text_color = WHITE
+
+        return f"{text_color}{self.name(self.value)} of {self.color}{RESET}"
 
     def name(self, value):
         names = {11: "Jack", 12: "Queen", 13: "King", 14: "Ace"}
