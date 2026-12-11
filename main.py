@@ -3,7 +3,13 @@ from datetime import datetime
 from deck import Deck
 from player import Player
 
-player = Player("Player")
+while True:
+    player_name = input("Enter your name: ").strip()
+    if player_name:
+        break
+    print("Name cannot be empty!")
+
+player = Player(player_name)
 
 while True:
     deck = Deck()
