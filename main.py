@@ -54,28 +54,32 @@ while True:
 
     print("Final score:", player.score)
 
-    connection = pymysql.connect(
-        host="127.0.0.1", user="root", password="", database="hogerlager"
-    )
+    try:
+        connection = pymysql.connect(
+            host="127.0.0.1", user="root", password="", database="hogerlager"
+        )
 
-    with connection:
-        with connection.cursor() as cursor:
-            query = (
-                "INSERT INTO resultaten (spelernaam, score, gespeeld_op) "
-                "VALUES (%s, %s, %s)"
-            )
-            cursor.execute(query, (player.name, player.score, datetime.now()))
-        connection.commit()
+        with connection:
+            with connection.cursor() as cursor:
+                query = (
+                    "INSERT INTO resultaten (spelernaam, score, gespeeld_op) "
+                    "VALUES (%s, %s, %s)"
+                )
+                cursor.execute(query, (player.name, player.score, datetime.now()))
+            connection.commit()
 
-        print("\n--- Top 5 Highscores ---")
-        with connection.cursor() as cursor:
-            query = (
-                "SELECT spelernaam, score FROM resultaten "
-                "ORDER BY score DESC LIMIT 5"
-            )
-            cursor.execute(query)
-            for spelernaam, score in cursor.fetchall():
-                print(f"{spelernaam}: {score}")
+            print("\n--- Top 5 Highscores ---")
+            with connection.cursor() as cursor:
+                query = (
+                    "SELECT spelernaam, score FROM resultaten "
+                    "ORDER BY score DESC LIMIT 5"
+                )
+                cursor.execute(query)
+                for spelernaam, score in cursor.fetchall():
+                    print(f"{spelernaam}: {score}")
+
+    except pymysql.MySQLError:
+        print("Database niet bereikbaar, score niet opgeslagen.")
 
     while True:
         again = input("Play again? (Yes/No): ").strip().lower()
