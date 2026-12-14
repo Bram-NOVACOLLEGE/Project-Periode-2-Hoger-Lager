@@ -79,7 +79,7 @@ while True:
                     print(f"{spelernaam}: {score}")
 
     except pymysql.MySQLError:
-        print("Database niet bereikbaar, score niet opgeslagen.")
+        print("Database unreachable, score not saved.")
 
     while True:
         again = input("Play again? (Yes/No): ").strip().lower()
